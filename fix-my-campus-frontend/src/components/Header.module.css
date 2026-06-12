@@ -1,0 +1,234 @@
+/* Header container */
+.navContainer {
+    position: fixed;
+    z-index: 1000;
+    width: 100%;
+}
+
+/* Glass Bar : LARGE SCREENS */
+.glassBar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem var(--padding-horizontal);
+
+    /* Glassmorphism Effect using VARIABLES */
+    background: var(--nav-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-bottom: 1px solid var(--nav-border);
+    box-shadow: 0 2px 4px var(--nav-shadow);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.logo {
+    display: block;
+    height: 50px;
+    white-space: nowrap;
+}
+
+.desktopMenu {
+    position: relative;
+    display: none;
+    gap: 0.25rem;
+}
+
+/* The Sliding Pill */
+.indicator {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 2rem;
+    background-color: var(--nav-active-bg);
+    z-index: 1;
+    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1); /* Apple-style spring ease */
+    pointer-events: none;
+}
+
+/* Individual Links */
+.navLink {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.2rem; /* Comfortable click area */
+    border-radius: 9999px; /* Rounded focus ring */
+
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    /* Variable Colors */
+    color: var(--text-menu);
+    text-decoration: none;
+    transition: color 0.3s ease;
+    outline: none; /* We use focus-visible instead */
+}
+
+.navLink:hover {
+    color: var(--text-menu-hover);
+}
+
+.navLink.active {
+    color: var(--text-menu-active);
+    font-weight: 700;
+}
+
+/* Accessibility: Keyboard Focus Ring */
+.navLink:focus-visible {
+    box-shadow: 0 0 0 1px var(--text-menu-active);
+}
+
+/* Controls container (Theme Toggle + Mobile Menu) */
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Theme Toggle & Mobile Toggle Shared Styles */
+.themeToggle,
+.mobileToggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    color: var(--text-menu);
+    transition:
+        color 0.2s,
+        background-color 0.2s;
+}
+
+.themeToggle:hover,
+.mobileToggle:hover {
+    color: var(--text-menu-hover);
+}
+
+/* Mobile Dropdown Menu */
+.mobileMenu {
+    position: fixed;
+    transform: translateX(-100%);
+    background-color: var(--mobile-menu-bg);
+    border-right: 1px solid var(--nav-border);
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    overflow: hidden;
+
+    /* Animation state */
+    height: 100vh;
+    width: 100%;
+    transform-origin: top center;
+    transition:
+        transform 0.3s ease;
+}
+
+.mobileMenu.open {
+    overflow: auto;
+    opacity: 1;
+    transform: translateX(0%);
+}
+
+.mobileLink {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: var(--padding-horizontal) 0.8rem;
+
+    /* Variable Colors */
+    color: var(--text-menu);
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+.mobileLink:last-child {
+    border-bottom: none;
+}
+
+.mobileLink:hover {
+    background-color: var(--nav-hover-bg);
+    color: var(--text-menu-active);
+}
+
+.mobileLink.active {
+    color: var(--text-menu-active);
+    font-weight: 700;
+    border-left: 5px solid var(--nav-border);
+    background-color: var(--nav-active-bg);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+    .desktopMenu {
+        display: flex;
+    }
+    .mobileToggle {
+        display: none;
+    }
+}
+
+/* Laptop */
+@media (min-width: 1024px) {
+}
+
+/* Desktop */
+@media (min-width: 1280px) {
+}
+
+/* --- NEW: User Info & Logout Styles --- */
+.userInfo {
+    display: none; /* Hidden on mobile by default */
+    align-items: center;
+    gap: 1rem;
+    margin: 0 1rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--nav-border);
+}
+
+.userName {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-main);
+}
+
+.mobileUserInfo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem var(--padding-horizontal);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--text-title);
+    border-bottom: 1px solid var(--nav-shadow);
+    background-color: rgb(226, 233, 255);
+}
+
+.mobileUserInfo .email {
+    color: var(--text-menu-hover);
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Tablet & Up Adjustments */
+@media (min-width: 768px) {
+    .desktopMenu {
+        display: flex;
+    }
+    .mobileToggle {
+        display: none;
+    }
+    .userInfo {
+        display: flex; /* Show user info on desktop */
+    }
+}
